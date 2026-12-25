@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Betpesawin Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#08130e;--panel:#11251a;--line:#294735;--green:#00a85a;--lime:#b5e61d;--muted:#a4b7aa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f8f5;font:15px Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:18px}h1,h2{margin-top:0}.brand{font-size:22px;font-weight:900;margin-bottom:20px}.brand span{color:var(--lime)}.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:14px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#071a10;color:white}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}button{border:0;border-radius:8px;padding:11px 15px;background:var(--green);color:white;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}.secondary{background:#31503c}.tabs,.toolbar,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#24402e}.tabs button.active{background:var(--green)}.muted{color:var(--muted)}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:8px;overflow-wrap:anywhere}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}.notice{padding:10px;background:#173c28;border-radius:8px;margin:10px 0}.error{color:#ff9696;min-height:20px}.field{margin:10px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:650px){.wrap{padding:12px}.stats{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<div class="brand"><span>Betpesawin</span> · ADMIN</div>
+<section id="login" class="panel" style="max-width:420px;margin:8vh auto">
+<h2>Administrator sign in</h2><form id="loginForm">
+<label>Email</label><input id="email" type="email" required autocomplete="username">
+<label>Password</label><input id="password" type="password" required autocomplete="current-password">
+<div class="toolbar"><button id="loginBtn">Sign in</button></div><div id="loginError" class="error"></div></form></section>
+<main id="app" class="hidden">
+<div class="toolbar"><button id="refresh" class="secondary">Refresh dashboard</button><button id="logout" class="secondary">Sign out</button></div>
+<div id="message"></div>
+<div class="stats">
+<div class="stat"><small>Clients</small><strong id="clientCount">—</strong></div>
+<div class="stat"><small>Total wallet balance</small><strong id="totalBalance">—</strong></div>
+<div class="stat"><small>Pending deposits</small><strong id="pendingDeposits">—</strong></div>
+<div class="stat"><small>Pending withdrawals</small><strong id="pendingWithdrawals">—</strong></div>
+</div>
+<nav class="tabs">
+<button class="active" data-tab="clients">Clients & balances</button><button data-tab="deposits">Deposits</button><button data-tab="withdrawals">Withdrawals</button><button data-tab="transactions">Transactions</button><button data-tab="sports">Sports feed</button>
+</nav>
+<section class="panel" id="clientsTab"><h2>Clients & balances</h2><input id="search" placeholder="Search name, phone or ID"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Client ID</th><th>Balance CDF</th><th></th></tr></thead><tbody id="clientsRows"></tbody></table></div></section>
+<section class="panel hidden" id="depositsTab"><h2>Deposit requests</h2><div class="tablewrap"><table><thead><tr><th>Client</th><th>Amount CDF</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody id="depositRows"></tbody></table></div></section>
+<section class="panel hidden" id="withdrawalsTab"><h2>Withdrawal requests</h2><div class="tablewrap"><table><thead><tr><th>Client</th><th>Amount CDF</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody id="withdrawalRows"></tbody></table></div></section>
+<section class="panel hidden" id="transactionsTab"><h2>Wallet transactions</h2><div class="tablewrap"><table><thead><tr><th>Client</th><th>Type</th><th>Amount</th><th>Before</th><th>After</th><th>Reason</th><th>Date</th></tr></thead><tbody id="transactionRows"></tbody></table></div></section>
+<section class="panel hidden" id="sportsTab">
+<h2>Sports feed</h2><p class="muted">Import real fixtures and scores using the API-Football key stored securely in Supabase.</p>
+<div class="row"><div class="field"><label>Provider</label><select id="provider"><option value="api_football">API-Football</option><option value="not_configured">Not configured</option></select></div><div class="field"><label>Refresh interval</label><select id="interval"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></div></div>
+<div class="notice">Your API secret remains in Supabase. Save settings, then start a manual fixture sync.</div>
+<div class="toolbar"><button id="saveSettings">Save sports settings</button><button id="syncNow">Sync matches now</button><button id="reloadSports" class="secondary">Refresh status</button></div>
+<p id="sportsMessage" class="muted" aria-live="polite"></p><p><b>Last sync:</b> <span id="lastSync">—</span></p><p><b>Status:</b> <span id="syncStatus">—</span></p>
+<h3>Recent sync history</h3><div class="tablewrap"><table><thead><tr><th>Provider</th><th>Status</th><th>Fixtures</th><th>Message</th><th>Date</th></tr></thead><tbody id="syncRows"></tbody></table></div>
+</section>
+<section class="panel hidden" id="adjustPanel"><h2>Adjust wallet balance</h2><p id="selectedClient" class="muted"></p><form id="adjustForm"><input id="userId" type="hidden"><div class="row"><div><label>Operation</label><select id="operation"><option value="add">Add funds</option><option value="deduct">Deduct funds</option><option value="set">Set balance</option></select></div><div><label>Amount (CDF)</label><input id="amount" type="number" min="0.01" step="0.01" required></div></div><label>Reason</label><textarea id="reason" required rows="2"></textarea><div class="toolbar"><button type="submit">Confirm adjustment</button><button type="button" id="cancelAdjust" class="secondary">Cancel</button></div><div id="adjustError" class="error"></div></form></section>
+</main></div>
+<script type="module">
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
+const URL="https://fcadlyatrqszbjkzhlfb.supabase.co",KEY="sb_publishable_aY5bG7UdZcbh0Jt0w6zByw_ai_0JKy2";
+const db=createClient(URL,KEY),$=id=>document.getElementById(id);
+let admin=null,clients=[];
+const n=v=>Number(v||0).toLocaleString("en-US",{maximumFractionDigits:2}),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),dt=v=>v?new Date(v).toLocaleString():"—";
+function say(t,bad=false){$("message").innerHTML=t?`<div class="notice" style="${bad?"background:#512626":""}">${esc(t)}</div>`:"";}
+function fill(id,html){$(id).innerHTML=html||'<tr><td colspan="8" class="muted">No records found.</td></tr>'}
+async function adminCheck(){const{data,error}=await db.auth.getUser();if(error||!data.user)return false;if(data.user.app_metadata?.role!=="admin"){await db.auth.signOut();$("loginError").textContent="This account is not authorised as an administrator.";return false}admin=data.user;return true}
+async function start(){ $("login").classList.add("hidden");$("app").classList.remove("hidden");await loadAll()}
+async function loadAll(){
+say("Loading…");
+const [p,w,d,wd,t,s,l]=await Promise.all([
+db.from("profiles").select("id,full_name,phone,created_at").order("created_at",{ascending:false}).limit(1000),
+db.from("wallets").select("user_id,balance_cdf"),
+db.from("deposit_requests").select("user_id,amount_cdf,payment_method,status,created_at").order("created_at",{ascending:false}).limit(200),
+db.from("withdrawal_requests").select("user_id,amount_cdf,payment_method,status,created_at").order("created_at",{ascending:false}).limit(200),
+db.from("wallet_transactions").select("user_id,transaction_type,amount_cdf,balance_before_cdf,balance_after_cdf,reason,created_at").order("created_at",{ascending:false}).limit(200),
+db.from("sports_feed_settings").select("*").eq("id",1).maybeSingle(),
+db.from("sports_feed_sync_log").select("provider,status,fixtures_received,message,created_at").order("created_at",{ascending:false}).limit(25)
+]);
+const err=[p,w,d,wd,t,s,l].find(x=>x.error);if(err){say(err.error.message,true);return}
+const wm=new Map(w.data.map(x=>[x.user_id,x.balance_cdf]));clients=p.data.map(x=>({...x,balance_cdf:wm.get(x.id)||0}));
+$("clientCount").textContent=n(clients.length);$("totalBalance").textContent=n(clients.reduce((a,x)=>a+Number(x.balance_cdf),0))+" CDF";$("pendingDeposits").textContent=n(d.data.filter(x=>x.status==="pending").length);$("pendingWithdrawals").textContent=n(wd.data.filter(x=>x.status==="pending").length);
+renderClients();
+fill("depositRows",d.data.map(x=>`<tr><td>${esc(x.user_id)}</td><td>${n(x.amount_cdf)}</td><td>${esc(x.payment_method)}</td><td>${esc(x.status)}</td><td>${dt(x.created_at)}</td></tr>`).join(""));
+fill("withdrawalRows",wd.data.map(x=>`<tr><td>${esc(x.user_id)}</td><td>${n(x.amount_cdf)}</td><td>${esc(x.payment_method)}</td><td>${esc(x.status)}</td><td>${dt(x.created_at)}</td></tr>`).join(""));
+fill("transactionRows",t.data.map(x=>`<tr><td>${esc(x.user_id)}</td><td>${esc(x.transaction_type)}</td><td>${n(x.amount_cdf)}</td><td>${n(x.balance_before_cdf)}</td><td>${n(x.balance_after_cdf)}</td><td>${esc(x.reason)}</td><td>${dt(x.created_at)}</td></tr>`).join(""));
+if(s.data){$("provider").value=s.data.provider||"api_football";$("interval").value=String(s.data.refresh_interval_minutes||5);$("lastSync").textContent=dt(s.data.last_sync_at);$("syncStatus").textContent=s.data.last_sync_status||"Not synced"}
+fill("syncRows",l.data.map(x=>`<tr><td>${esc(x.provider)}</td><td>${esc(x.status)}</td><td>${n(x.fixtures_received)}</td><td>${esc(x.message)}</td><td>${dt(x.created_at)}</td></tr>`).join(""));
+say("");
+}
+function renderClients(){let q=$("search").value.toLowerCase();let a=clients.filter(x=>[x.full_name,x.phone,x.id].some(v=>String(v||"").toLowerCase().includes(q)));fill("clientsRows",a.map(x=>`<tr><td>${esc(x.full_name||"—")}</td><td>${esc(x.phone||"—")}</td><td>${esc(x.id.slice(0,8))}…</td><td>${n(x.balance_cdf)}</td><td><button data-user="${esc(x.id)}">Edit balance</button></td></tr>`).join(""));document.querySelectorAll("[data-user]").forEach(b=>b.onclick=()=>{let c=clients.find(x=>x.id===b.dataset.user);$("userId").value=c.id;$("selectedClient").textContent=(c.full_name||"Client")+" · Current balance "+n(c.balance_cdf)+" CDF";$("adjustPanel").classList.remove("hidden");$("adjustPanel").scrollIntoView({behavior:"smooth"})})}
+$("adjustForm").onsubmit=async e=>{e.preventDefault();$("adjustError").textContent="Processing…";const{error}=await db.rpc("admin_adjust_wallet_balance",{p_user_id:$("userId").value,p_amount_cdf:Number($("amount").value),p_operation:$("operation").value,p_reason:$("reason").value.trim()});$("adjustError").textContent=error?error.message:"Balance updated.";if(!error){$("adjustForm").reset();$("adjustPanel").classList.add("hidden");await loadAll()}};
+$("cancelAdjust").onclick=()=>$("adjustPanel").classList.add("hidden");
+$("search").oninput=renderClients;$("refresh").onclick=loadAll;$("reloadSports").onclick=loadAll;
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["clients","deposits","withdrawals","transactions","sports"].forEach(k=>$(k+"Tab").classList.toggle("hidden",k!==b.dataset.tab))});
+$("saveSettings").onclick=async()=>{let b=$("saveSettings");b.disabled=true;$("sportsMessage").textContent="Saving…";const{error}=await db.from("sports_feed_settings").upsert({id:1,provider:$("provider").value,enabled:$("provider").value==="api_football",refresh_interval_minutes:Number($("interval").value),updated_by:admin.id,updated_at:new Date().toISOString()},{onConflict:"id"});b.disabled=false;$("sportsMessage").textContent=error?"Save failed: "+error.message:"Sports feed settings saved.";if(!error)await loadAll()};
+$("syncNow").onclick=async()=>{let b=$("syncNow");b.disabled=true;b.textContent="Syncing…";$("sportsMessage").textContent="Calling secure Supabase sync function…";try{const{data,error}=await db.functions.invoke("sync-sports-fixtures");if(error)throw error;if(data?.error||data?.ok===false)throw Error(data.error||data.message||"Sync failed");await loadAll();$("sportsMessage").textContent="Sync request completed. Check the latest sync-history row for the imported fixture count."}catch(e){$("sportsMessage").textContent="Sync failed: "+(e.message||String(e))}finally{b.disabled=false;b.textContent="Sync matches now"}};
+$("loginForm").onsubmit=async e=>{e.preventDefault();$("loginBtn").disabled=true;$("loginError").textContent="";const{error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("loginBtn").disabled=false;if(error){$("loginError").textContent=error.message;return}if(await adminCheck())await start()};
+$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
+if(await adminCheck())await start();
+</script></body></html>
