@@ -7,166 +7,66 @@
 <title>BetPesawin | Admin</title>
 <style>
 :root{color-scheme:dark;--bg:#07130e;--panel:#10251a;--panel2:#142d20;--line:#244432;--green:#00a85a;--lime:#b5e61d;--muted:#9bb1a3;--white:#f3f8f4;--red:#ff6b6b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:var(--green);color:white;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#294536}.danger{background:#9d3030}.wrap{max-width:1200px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{font-weight:900;font-size:21px;letter-spacing:.3px}.brand span{color:var(--lime)}.muted{color:var(--muted)}.hidden{display:none!important}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.login{max-width:420px;margin:9vh auto}.login h1{margin-top:0}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;background:#081a11;color:var(--white);border:1px solid var(--line);border-radius:9px;padding:12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green)}.error{color:#ff9292;min-height:20px;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:12px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:8px;overflow-wrap:anywhere}.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tabs button{white-space:nowrap;background:#1a3526}.tabs button.active{background:var(--green)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{max-width:340px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#23412e;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:12px}.empty{padding:28px;text-align:center;color:var(--muted)}.modalback{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:5}.modal{width:min(100%,440px);background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:20px}.modal h2{margin-top:0}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.notice{padding:11px 13px;border-radius:9px;background:#193b28;color:#d9f7e3;margin:10px 0;font-size:13px}.notice.bad{background:#482323;color:#ffdada}.password-link{width:100%;min-height:90px;overflow-wrap:anywhere}.eye-wrap{display:flex;gap:8px}.eye-wrap input{flex:1}.eye-wrap button{background:#294536}
-@media(max-width:760px){.wrap{padding:13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:19px}.top{align-items:flex-start}.top .actions{justify-content:flex-end}.panel{padding:13px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:var(--green);color:white;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#294536}.wrap{max-width:1200px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{font-weight:900;font-size:21px}.brand span{color:var(--lime)}.muted{color:var(--muted)}.hidden{display:none!important}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.login{max-width:420px;margin:9vh auto}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;background:#081a11;color:var(--white);border:1px solid var(--line);border-radius:9px;padding:12px;outline:none}.eye-wrap{display:flex;gap:8px}.eye-wrap input{flex:1}.eye-btn{width:46px;min-width:46px;padding:8px;background:#294536;display:grid;place-items:center}.eye-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.error{color:#ff9292;min-height:20px;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:12px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:8px}.tabs,.toolbar,.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{overflow:auto;margin:18px 0}.tabs button{white-space:nowrap;background:#1a3526}.tabs button.active{background:var(--green)}.toolbar{margin-bottom:14px}.toolbar input{max-width:340px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}.actions button{padding:8px 10px;font-size:12px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#23412e;font-size:12px}.empty{padding:28px;text-align:center;color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;background:#193b28;margin:10px 0;font-size:13px}.notice.bad{background:#482323}.modalback{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:5}.modal{width:min(100%,440px);background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:20px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.password-link{min-height:90px;overflow-wrap:anywhere}
+@media(max-width:760px){.wrap{padding:13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:19px}.panel{padding:13px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><div class="brand">BetPesawin<span></span> <small class="muted">/ ADMIN</small></div><div class="actions"><button id="refreshBtn" class="secondary hidden">Refresh</button><button id="logoutBtn" class="secondary hidden">Sign out</button></div></header>
-  <section id="loginPanel" class="panel login">
-    <h1>Administrator sign in</h1><p class="muted">Use your authorised administrator account.</p>
-    <form id="loginForm">
-      <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required></div>
-      <div class="field"><label for="password">Password</label><div class="eye-wrap"><input id="password" type="password" autocomplete="current-password" required><button type="button" data-eye="password" aria-label="Show password">Show</button></div></div>
-      <button id="loginBtn" type="submit" style="width:100%">Sign in</button><div id="loginError" class="error"></div>
-    </form>
-  </section>
-  <main id="dashboard" class="hidden">
-    <div id="message" aria-live="polite"></div>
-    <div class="stats">
-      <div class="stat"><small>Registered clients</small><strong id="clientCount">—</strong></div>
-      <div class="stat"><small>Total wallet balance</small><strong id="totalBalance">—</strong></div>
-      <div class="stat"><small>Pending deposits</small><strong id="pendingDeposits">—</strong></div>
-      <div class="stat"><small>Pending withdrawals</small><strong id="pendingWithdrawals">—</strong></div>
-    </div>
-    <nav class="tabs">
-      <button class="active" data-tab="clients">Clients & balances</button>
-      <button data-tab="deposits">Deposits</button>
-      <button data-tab="withdrawals">Withdrawals</button>
-      <button data-tab="transactions">Transactions</button>
-      <button data-tab="audit">Admin activity</button>
-    </nav>
-    <section class="panel">
-      <div id="clientsView">
-        <h2>Clients & wallet balances</h2>
-        <div class="toolbar"><input id="clientSearch" placeholder="Search name, phone or client ID"><button id="reloadClients" class="secondary">Reload clients</button></div>
-        <div class="tablewrap"><table><thead><tr><th>Client</th><th>Phone</th><th>Client ID</th><th>Balance (CDF)</th><th>Action</th></tr></thead><tbody id="clientsRows"></tbody></table></div>
-      </div>
-      <div id="depositsView" class="hidden"><h2>Deposit requests</h2><div class="tablewrap"><table><thead><tr><th>Client ID</th><th>Amount (CDF)</th><th>Method</th><th>Status</th><th>Submitted</th></tr></thead><tbody id="depositsRows"></tbody></table></div></div>
-      <div id="withdrawalsView" class="hidden"><h2>Withdrawal requests</h2><div class="tablewrap"><table><thead><tr><th>Client ID</th><th>Amount (CDF)</th><th>Method</th><th>Status</th><th>Submitted</th></tr></thead><tbody id="withdrawalsRows"></tbody></table></div></div>
-      <div id="transactionsView" class="hidden"><h2>Wallet transactions</h2><div class="tablewrap"><table><thead><tr><th>Client ID</th><th>Type</th><th>Amount (CDF)</th><th>Before</th><th>After</th><th>Reason</th><th>Date</th></tr></thead><tbody id="transactionsRows"></tbody></table></div></div>
-      <div id="auditView" class="hidden"><h2>Admin activity log</h2><div class="tablewrap"><table><thead><tr><th>Admin</th><th>Action</th><th>Client ID</th><th>Amount</th><th>Reason</th><th>Date</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
-    </section>
-  </main>
-</div>
-<div id="modalBack" class="modalback hidden">
-  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <h2 id="modalTitle">Adjust client balance</h2>
-    <p id="modalClient" class="muted"></p>
-    <form id="adjustForm">
-      <div class="field"><label for="operation">Operation</label><select id="operation"><option value="add">Add funds</option><option value="deduct">Deduct funds</option><option value="set">Set exact balance</option></select></div>
-      <div class="field"><label for="amount">Amount (CDF)</label><input id="amount" type="number" min="0.01" step="0.01" required></div>
-      <div class="field"><label for="reason">Reason (required)</label><textarea id="reason" rows="3" maxlength="500" required placeholder="Explain why this balance is being adjusted"></textarea></div>
-      <div id="adjustError" class="error"></div>
-      <div class="modalfoot"><button type="button" id="cancelAdjust" class="secondary">Cancel</button><button id="saveAdjust" type="submit">Confirm adjustment</button></div>
-    </form>
-  </section>
-</div>
-<div id="resetLinkBack" class="modalback hidden"><section class="modal" role="dialog" aria-modal="true"><h2>BetPesawin password reset</h2><p class="muted">Copy this secure, single-use link and send it to the client. It expires according to your Supabase Auth settings.</p><div class="field"><label for="resetLink">Password reset link</label><textarea id="resetLink" class="password-link" readonly></textarea></div><div class="modalfoot"><button type="button" id="closeResetLink" class="secondary">Close</button><button type="button" id="copyResetLink">Copy link</button></div></section></div>
+<header class="top"><div class="brand">BetPesawin <small class="muted">/ ADMIN</small></div><div class="actions"><button id="refreshBtn" class="secondary hidden">Refresh</button><button id="logoutBtn" class="secondary hidden">Sign out</button></div></header>
+<section id="loginPanel" class="panel login"><h2>Administrator sign in</h2><form id="loginForm">
+<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Password</label><div class="eye-wrap"><input id="password" type="password" autocomplete="current-password" required><button class="eye-btn" type="button" data-eye="password" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<button id="loginBtn" type="submit" style="width:100%">Sign in</button><div id="loginError" class="error"></div></form></section>
+<main id="dashboard" class="hidden"><div id="message" aria-live="polite"></div>
+<div class="stats"><div class="stat"><small>Registered clients</small><strong id="clientCount">—</strong></div><div class="stat"><small>Total wallet balance</small><strong id="totalBalance">—</strong></div><div class="stat"><small>Pending deposits</small><strong id="pendingDeposits">—</strong></div><div class="stat"><small>Pending withdrawals</small><strong id="pendingWithdrawals">—</strong></div></div>
+<nav class="tabs"><button class="active" data-tab="clients">Clients & balances</button><button data-tab="deposits">Deposits</button><button data-tab="withdrawals">Withdrawals</button><button data-tab="transactions">Transactions</button><button data-tab="audit">Admin activity</button><button id="syncMatchesBtn">Sync Matches Now</button></nav>
+<section class="panel">
+<div id="clientsView"><h2>Clients & wallet balances</h2><div class="toolbar"><input id="clientSearch" placeholder="Search name, phone or client ID"><button id="reloadClients" class="secondary">Reload clients</button></div><div class="tablewrap"><table><thead><tr><th>Client</th><th>Phone</th><th>Client ID</th><th>Balance (CDF)</th><th>Action</th></tr></thead><tbody id="clientsRows"></tbody></table></div></div>
+<div id="depositsView" class="hidden"><h2>Deposit requests</h2><div class="tablewrap"><table><thead><tr><th>Client ID</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody id="depositsRows"></tbody></table></div></div>
+<div id="withdrawalsView" class="hidden"><h2>Withdrawal requests</h2><div class="tablewrap"><table><thead><tr><th>Client ID</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody id="withdrawalsRows"></tbody></table></div></div>
+<div id="transactionsView" class="hidden"><h2>Wallet transactions</h2><div class="tablewrap"><table><thead><tr><th>Client ID</th><th>Type</th><th>Amount</th><th>Before</th><th>After</th><th>Reason</th><th>Date</th></tr></thead><tbody id="transactionsRows"></tbody></table></div></div>
+<div id="auditView" class="hidden"><h2>Admin activity</h2><div class="tablewrap"><table><thead><tr><th>Admin</th><th>Action</th><th>Client</th><th>Amount</th><th>Reason</th><th>Date</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
+</section></main></div>
+<div id="modalBack" class="modalback hidden"><section class="modal" role="dialog" aria-modal="true"><h2>Adjust client balance</h2><p id="modalClient" class="muted"></p><form id="adjustForm"><div class="field"><label for="operation">Operation</label><select id="operation"><option value="add">Add funds</option><option value="deduct">Deduct funds</option><option value="set">Set exact balance</option></select></div><div class="field"><label for="amount">Amount (CDF)</label><input id="amount" type="number" min=".01" step=".01" required></div><div class="field"><label for="reason">Reason</label><textarea id="reason" rows="3" required></textarea></div><div id="adjustError" class="error"></div><div class="modalfoot"><button type="button" id="cancelAdjust" class="secondary">Cancel</button><button id="saveAdjust" type="submit">Confirm adjustment</button></div></form></section></div>
+<div id="resetLinkBack" class="modalback hidden"><section class="modal"><h2>Password reset link</h2><p class="muted">Send this secure link privately to the client.</p><textarea id="resetLink" class="password-link" readonly></textarea><div class="modalfoot"><button id="closeResetLink" class="secondary">Close</button><button id="copyResetLink">Copy link</button></div></section></div>
 <script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.121.0";
-
-const SUPABASE_URL = "https://fcadlyatrqszbjkzhlfb.supabase.co";
-const SUPABASE_KEY = "sb_publishable_aY5bG7UdZcbh0Jt0w6zByw_ai_0JKy2";
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const $ = id => document.getElementById(id);
-let currentAdmin = null, clients = [], selectedClient = null;
-const money = n => Number(n || 0).toLocaleString("en-US",{maximumFractionDigits:2});
-const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const date = value => value ? new Date(value).toLocaleString() : "—";
-function message(text, bad=false){$("message").innerHTML=text?`<div class="notice ${bad?"bad":""}">${safe(text)}</div>`:"";}
-function rows(id, html){$(id).innerHTML=html || `<tr><td colspan="8" class="empty">No records found.</td></tr>`;}
-function showDashboard(){
-  $("loginPanel").classList.add("hidden"); $("dashboard").classList.remove("hidden");
-  $("logoutBtn").classList.remove("hidden"); $("refreshBtn").classList.remove("hidden");
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2.121.0";
+const supabase=createClient("https://fcadlyatrqszbjkzhlfb.supabase.co","sb_publishable_aY5bG7UdZcbh0Jt0w6zByw_ai_0JKy2",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id),money=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2}),safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),date=v=>v?new Date(v).toLocaleString():"—";
+let admin=null,clients=[],selected=null;
+function msg(t,bad=false){$("message").innerHTML=t?`<div class="notice ${bad?"bad":""}">${safe(t)}</div>`:""}
+function fill(id,html){$(id).innerHTML=html||'<tr><td colspan="8" class="empty">No records found.</td></tr>'}
+async function checkAdmin(){const{data,error}=await supabase.auth.getUser();if(error||!data.user)return false;if(data.user.app_metadata?.role!=="admin"){await supabase.auth.signOut();$("loginError").textContent="Administrator access required.";return false}admin=data.user;return true}
+function show(){ $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("refreshBtn").classList.remove("hidden")}
+async function load(){
+ msg("Loading…");
+ const [p,w,d,wd,t,a]=await Promise.all([
+ supabase.from("profiles").select("id,full_name,phone,country_code,created_at").order("created_at",{ascending:false}).limit(1000),
+ supabase.from("wallets").select("user_id,balance_cdf"),
+ supabase.from("deposit_requests").select("user_id,amount_cdf,payment_method,status,created_at").order("created_at",{ascending:false}).limit(200),
+ supabase.from("withdrawal_requests").select("user_id,amount_cdf,payment_method,status,created_at").order("created_at",{ascending:false}).limit(200),
+ supabase.from("wallet_transactions").select("user_id,transaction_type,amount_cdf,balance_before_cdf,balance_after_cdf,reason,created_at").order("created_at",{ascending:false}).limit(200),
+ supabase.from("admin_audit_log").select("admin_id,action,target_user_id,amount_cdf,reason,created_at").order("created_at",{ascending:false}).limit(200)]);
+ const err=[p,w,d,wd,t,a].find(x=>x.error);if(err){msg(err.error.message,true);return}
+ const wm=new Map(w.data.map(x=>[x.user_id,x.balance_cdf]));clients=p.data.map(x=>({...x,balance_cdf:wm.get(x.id)||0}));
+ $("clientCount").textContent=money(clients.length);$("totalBalance").textContent=money(clients.reduce((s,x)=>s+Number(x.balance_cdf),0))+" CDF";$("pendingDeposits").textContent=money(d.data.filter(x=>x.status==="pending").length);$("pendingWithdrawals").textContent=money(wd.data.filter(x=>x.status==="pending").length);
+ renderClients();
+ fill("depositsRows",d.data.map(x=>`<tr><td>${safe(x.user_id)}</td><td>${money(x.amount_cdf)}</td><td>${safe(x.payment_method)}</td><td>${safe(x.status)}</td><td>${date(x.created_at)}</td></tr>`).join(""));
+ fill("withdrawalsRows",wd.data.map(x=>`<tr><td>${safe(x.user_id)}</td><td>${money(x.amount_cdf)}</td><td>${safe(x.payment_method)}</td><td>${safe(x.status)}</td><td>${date(x.created_at)}</td></tr>`).join(""));
+ fill("transactionsRows",t.data.map(x=>`<tr><td>${safe(x.user_id)}</td><td>${safe(x.transaction_type)}</td><td>${money(x.amount_cdf)}</td><td>${money(x.balance_before_cdf)}</td><td>${money(x.balance_after_cdf)}</td><td>${safe(x.reason)}</td><td>${date(x.created_at)}</td></tr>`).join(""));
+ fill("auditRows",a.data.map(x=>`<tr><td>${safe(x.admin_id)}</td><td>${safe(x.action)}</td><td>${safe(x.target_user_id)}</td><td>${money(x.amount_cdf)}</td><td>${safe(x.reason)}</td><td>${date(x.created_at)}</td></tr>`).join(""));msg("");
 }
-async function requireAdmin(){
-  const {data,error}=await supabase.auth.getUser();
-  if(error || !data.user) return false;
-  if(data.user.app_metadata?.role !== "admin"){await supabase.auth.signOut();$("loginError").textContent="This account does not have administrator access.";return false;}
-  currentAdmin=data.user; return true;
-}
-async function sendPasswordReset(userId){
-  if(!currentAdmin || currentAdmin.app_metadata?.role !== "admin") return;
-  if(!confirm("Generate a secure password-reset link for this client?")) return;
-  message("Generating password-reset link…");
-  const {data,error}=await supabase.functions.invoke("admin-send-password-reset",{body:{user_id:userId}});
-  if(error || !data?.action_link){message(error?.message || data?.error || "Could not generate the reset link.",true);return;}
-  $("resetLink").value=data.action_link;
-  $("resetLinkBack").classList.remove("hidden");
-  message("Reset link generated. Send it privately to the client.");
-}
-$("closeResetLink").addEventListener("click",()=>$("resetLinkBack").classList.add("hidden"));
-$("copyResetLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("resetLink").value);message("Reset link copied.");}catch(e){$("resetLink").select();message("Select and copy the link manually.");}});
-document.querySelectorAll("[data-eye]").forEach(btn=>btn.addEventListener("click",()=>{const field=$(btn.dataset.eye);const show=field.type==="password";field.type=show?"text":"password";btn.textContent=show?"Hide":"Show";btn.setAttribute("aria-label",show?"Hide password":"Show password");}));
-
-async function loadAll(){
-  message("Loading dashboard…");
-  const [p,w,d,wd,t,a]=await Promise.all([
-    supabase.from("profiles").select("id,full_name,phone,country_code,created_at").order("created_at",{ascending:false}).limit(1000),
-    supabase.from("wallets").select("user_id,balance_cdf"),
-    supabase.from("deposit_requests").select("user_id,amount_cdf,payment_method,status,created_at").order("created_at",{ascending:false}).limit(200),
-    supabase.from("withdrawal_requests").select("user_id,amount_cdf,payment_method,status,created_at").order("created_at",{ascending:false}).limit(200),
-    supabase.from("wallet_transactions").select("user_id,transaction_type,amount_cdf,balance_before_cdf,balance_after_cdf,reason,created_at").order("created_at",{ascending:false}).limit(200),
-    supabase.from("admin_audit_log").select("admin_id,action,target_user_id,amount_cdf,reason,created_at").order("created_at",{ascending:false}).limit(200)
-  ]);
-  const failed=[p,w,d,wd,t,a].find(x=>x.error);
-  if(failed){message(failed.error.message,true);return;}
-  const walletMap=new Map(w.data.map(x=>[x.user_id,x.balance_cdf]));
-  clients=p.data.map(x=>({...x,balance_cdf:walletMap.get(x.id)??0}));
-  $("clientCount").textContent=money(clients.length);
-  $("totalBalance").textContent=money(clients.reduce((sum,x)=>sum+Number(x.balance_cdf||0),0))+" CDF";
-  $("pendingDeposits").textContent=money(d.data.filter(x=>x.status==="pending").length);
-  $("pendingWithdrawals").textContent=money(wd.data.filter(x=>x.status==="pending").length);
-  renderClients();
-  rows("depositsRows",d.data.map(x=>`<tr><td>${safe(x.user_id)}</td><td>${money(x.amount_cdf)}</td><td>${safe(x.payment_method)}</td><td><span class="pill">${safe(x.status)}</span></td><td>${date(x.created_at)}</td></tr>`).join(""));
-  rows("withdrawalsRows",wd.data.map(x=>`<tr><td>${safe(x.user_id)}</td><td>${money(x.amount_cdf)}</td><td>${safe(x.payment_method)}</td><td><span class="pill">${safe(x.status)}</span></td><td>${date(x.created_at)}</td></tr>`).join(""));
-  rows("transactionsRows",t.data.map(x=>`<tr><td>${safe(x.user_id)}</td><td>${safe(x.transaction_type)}</td><td>${money(x.amount_cdf)}</td><td>${money(x.balance_before_cdf)}</td><td>${money(x.balance_after_cdf)}</td><td>${safe(x.reason)}</td><td>${date(x.created_at)}</td></tr>`).join(""));
-  rows("auditRows",a.data.map(x=>`<tr><td>${safe(x.admin_id)}</td><td>${safe(x.action)}</td><td>${safe(x.target_user_id)}</td><td>${money(x.amount_cdf)}</td><td>${safe(x.reason)}</td><td>${date(x.created_at)}</td></tr>`).join(""));
-  message("");
-}
-function renderClients(){
-  const q=$("clientSearch").value.trim().toLowerCase();
-  const filtered=clients.filter(x=>[x.full_name,x.phone,x.id].some(v=>String(v||"").toLowerCase().includes(q)));
-  rows("clientsRows",filtered.map(x=>`<tr><td>${safe(x.full_name||"Unnamed client")}</td><td>${safe(x.phone||"—")}</td><td title="${safe(x.id)}">${safe(x.id.slice(0,8))}…</td><td><strong>${money(x.balance_cdf)}</strong></td><td><div class="actions"><button data-adjust="${safe(x.id)}">Edit balance</button><button class="secondary" data-reset="${safe(x.id)}">Reset password</button></div></td></tr>`).join(""));
-  document.querySelectorAll("[data-adjust]").forEach(btn=>btn.addEventListener("click",()=>openAdjust(btn.dataset.adjust)));
-  document.querySelectorAll("[data-reset]").forEach(btn=>btn.addEventListener("click",()=>sendPasswordReset(btn.dataset.reset)));
-}
-function openAdjust(id){
-  selectedClient=clients.find(x=>x.id===id); if(!selectedClient)return;
-  $("modalClient").textContent=`${selectedClient.full_name||"Client"} · Current balance: ${money(selectedClient.balance_cdf)} CDF`;
-  $("amount").value="";$("reason").value="";$("adjustError").textContent="";
-  $("modalBack").classList.remove("hidden");
-}
-$("adjustForm").addEventListener("submit",async e=>{
-  e.preventDefault(); if(!selectedClient)return;
-  const amount=Number($("amount").value),operation=$("operation").value,reason=$("reason").value.trim();
-  if(!Number.isFinite(amount)||amount<=0||!reason){$("adjustError").textContent="Enter a valid amount and reason.";return;}
-  $("saveAdjust").disabled=true;$("adjustError").textContent="Processing…";
-  const {error}=await supabase.rpc("admin_adjust_wallet_balance",{p_user_id:selectedClient.id,p_amount_cdf:amount,p_operation:operation,p_reason:reason});
-  $("saveAdjust").disabled=false;
-  if(error){$("adjustError").textContent=error.message;return;}
-  $("modalBack").classList.add("hidden");selectedClient=null;message("Balance adjustment saved.");await loadAll();
-});
-$("cancelAdjust").addEventListener("click",()=>$("modalBack").classList.add("hidden"));
-$("clientSearch").addEventListener("input",renderClients);
-$("reloadClients").addEventListener("click",loadAll);
-$("refreshBtn").addEventListener("click",loadAll);
-document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{
-  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===btn));
-  ["clients","deposits","withdrawals","transactions","audit"].forEach(tab=>$(`${tab}View`).classList.toggle("hidden",tab!==btn.dataset.tab));
-}));
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();$("loginBtn").disabled=true;$("loginError").textContent="";
-  const {error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
-  $("loginBtn").disabled=false;
-  if(error){$("loginError").textContent=error.message;return;}
-  if(!(await requireAdmin())){ $("loginPanel").classList.remove("hidden");return; }
-  showDashboard();await loadAll();
-});
-$("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();location.reload();});
-if(await requireAdmin()){showDashboard();await loadAll();}
-</script>
-</body>
-</html>
+function renderClients(){const q=$("clientSearch").value.toLowerCase();const list=clients.filter(x=>[x.full_name,x.phone,x.id].some(v=>String(v||"").toLowerCase().includes(q)));fill("clientsRows",list.map(x=>`<tr><td>${safe(x.full_name||"Unnamed")}</td><td>${safe(x.phone||"—")}</td><td>${safe(x.id.slice(0,8))}…</td><td><b>${money(x.balance_cdf)}</b></td><td><div class="actions"><button data-adjust="${safe(x.id)}">Edit balance</button><button class="secondary" data-reset="${safe(x.id)}">Reset password</button></div></td></tr>`).join(""));document.querySelectorAll("[data-adjust]").forEach(b=>b.onclick=()=>openAdjust(b.dataset.adjust));document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>resetPassword(b.dataset.reset))}
+function openAdjust(id){selected=clients.find(x=>x.id===id);if(!selected)return;$("modalClient").textContent=`${selected.full_name||"Client"} · Current: ${money(selected.balance_cdf)} CDF`;$("amount").value="";$("reason").value="";$("adjustError").textContent="";$("modalBack").classList.remove("hidden")}
+$("adjustForm").onsubmit=async e=>{e.preventDefault();if(!selected)return;const amount=Number($("amount").value),reason=$("reason").value.trim();if(!(amount>0)||!reason){$("adjustError").textContent="Enter a valid amount and reason.";return}$("saveAdjust").disabled=true;$("adjustError").textContent="Processing…";const{error}=await supabase.rpc("admin_adjust_wallet_balance",{p_user_id:selected.id,p_amount_cdf:amount,p_operation:$("operation").value,p_reason:reason});$("saveAdjust").disabled=false;if(error){$("adjustError").textContent=error.message;return}$("modalBack").classList.add("hidden");selected=null;msg("Balance adjustment saved.");await load()};
+$("cancelAdjust").onclick=()=>$("modalBack").classList.add("hidden");
+async function resetPassword(userId){if(!admin||!confirm("Generate a password reset link for this client?"))return;msg("Generating reset link…");const{data,error}=await supabase.functions.invoke("admin-send-password-reset",{body:{user_id:userId}});if(error||!data?.action_link){msg(error?.message||data?.error||"Password reset function is not configured.",true);return}$("resetLink").value=data.action_link;$("resetLinkBack").classList.remove("hidden")}
+$("closeResetLink").onclick=()=>$("resetLinkBack").classList.add("hidden");$("copyResetLink").onclick=async()=>{try{await navigator.clipboard.writeText($("resetLink").value);msg("Link copied.")}catch{$("resetLink").select();msg("Copy the selected link.")}};
+document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const f=$(b.dataset.eye),show=f.type==="password";f.type=show?"text":"password";b.innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0112 5c6.4 0 10 7 10 7a16 16 0 01-3.2 4.1M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';b.setAttribute("aria-label",show?"Hide password":"Show password")});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["clients","deposits","withdrawals","transactions","audit"].forEach(k=>$(`${k}View`).classList.toggle("hidden",k!==b.dataset.tab))});
+$("syncMatchesBtn").onclick=async()=>{if(!admin)return;const b=$("syncMatchesBtn");b.disabled=true;b.textContent="Syncing…";msg("Synchronising sports fixtures…");const{data,error}=await supabase.functions.invoke("sync-sports-fixtures");b.disabled=false;b.textContent="Sync Matches Now";if(error){msg(error.message,true);return}msg(data?.message||"Sports sync request completed.")};
+$("loginForm").onsubmit=async e=>{e.preventDefault();$("loginBtn").disabled=true;$("loginError").textContent="";const{error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("loginBtn").disabled=false;if(error){$("loginError").textContent=error.message;return}if(await checkAdmin()){show();await load()}};
+$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();location.reload()};$("refreshBtn").onclick=load;$("reloadClients").onclick=load;$("clientSearch").oninput=renderClients;
+if(await checkAdmin()){show();await load()}
+</script></body></html>
